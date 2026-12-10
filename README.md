@@ -6,7 +6,7 @@ Shopreme  Theme for Shopreme Desk!
 
 ### To install this theme on dedicated servers
 
-bench get-app https://github.com/ShopremeHQ/shopreme_theme.git
+bench get-app https://github.com/ShopremeAi/shopreme_theme.git
 
 bench --site (sitename) install-app shopreme_theme
 
