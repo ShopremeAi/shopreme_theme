@@ -1,0 +1,900 @@
+/* =============================================================
+   SHOPREME THEME — ERPNext v15 — 2026-03-27
+   ============================================================= */
+
+/* ── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;700&display=swap');
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+*::-webkit-scrollbar { width: 6px; }
+*::-webkit-scrollbar-track { background: var(--scroll-bg); }
+*::-webkit-scrollbar-thumb { background-color: var(--scroll-color); border-radius: 20px; }
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-color) var(--scroll-bg); }
+
+/* ── Frappe base ──────────────────────────────────────────── */
+.awesomplete .input-with-feedback { border: 1px solid var(--border-color); }
+.form-control { border: 1px solid var(--border-color); }
+.search-bar .awesomplete input { background-color: var(--bg-color); }
+.modal-backdrop { background-color: #0f172a !important; }
+.widget .widget-head .widget-title { font-size: var(--text-base); }
+.comment-box .comment-input-header,
+.form-dashboard-section .section-head,
+.form-section .section-head,
+.head-title { font-size: var(--text-base); font-weight: 600; }
+.comment-box .comment-input-container .ql-editor { border: 1px solid var(--border-color); }
+.duration-picker .duration-input { background-color: var(--bg-color); border: 1px solid var(--border-color); }
+.control-label { font-weight: 500; }
+
+/* ── Dark theme ───────────────────────────────────────────── */
+[data-theme="dark"] {
+    --bg-color: var(--gray-900);
+    --disabled-control-bg: var(--gray-900);
+    --border-color: #1c2126;
+    --margin-lg: 15px;
+    --text-bold: 600;
+    --scroll-bg: #161a1f;
+    --scroll-color: #1c2126;
+}
+
+/* ── Light theme ──────────────────────────────────────────── */
+[data-theme="light"] {
+    --bg-color: #f2f5fa;
+    --text-bold: 600;
+    --control-bg: #fff;
+    --control-bg-on-gray: #d4dcea;
+    --disabled-control-bg: #f2f5fa;
+    --heading-color: #333;
+    --border-color: #e3e8f1;
+    --avatar-frame-bg: #dde2ea;
+    --margin-lg: 15px;
+    --sidebar-select-color: #d4dcea;
+    --awesomplete-hover-bg: #d4dcea;
+    --scroll-bg: #eef1f5;
+    --scroll-color: #d9dfe6;
+}
+
+/* ── Root tokens ──────────────────────────────────────────── */
+:root {
+    --background-color: #1e293b;
+    --primary-color:    #2563eb;
+    --secondary-color:  #049c0c;
+    --accent-color:     #549cdc;
+    --page-head-height: 60px;
+    --navbar-height:    60px;
+    --font-family:      'Lato', sans-serif;
+
+    /* Sidebar */
+    --sp-width:       260px;
+    --sp-collapsed:   54px;
+    --sp-bg:          #1e293b;
+    --sp-border:      rgba(255,255,255,0.08);
+    --sp-text:        rgba(255,255,255,0.88);
+    --sp-muted:       rgba(255,255,255,0.42);
+    --sp-hover-bg:    rgba(255,255,255,0.07);
+    --sp-active-bg:   rgba(37,99,235,0.35);
+    --sp-active-text: #ffffff;
+    --sp-transition:  0.22s ease;
+}
+
+/* ── Global font ──────────────────────────────────────────── */
+body, input, button, select, textarea,
+.form-control, .btn, .head-title, .page-title,
+.sidebar-label, .widget-title, .control-label,
+.datatable, .nav-link {
+    font-family: 'Lato', sans-serif !important;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn-primary:active, .btn-secondary:focus, .btn-secondary:active { box-shadow: none !important; }
+.btn-primary {
+    color: #fff !important;
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+    border-radius: 4px !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover { background-color: #1d4ed8 !important; border-color: #1d4ed8 !important; }
+
+/* ── Page head ────────────────────────────────────────────── */
+.page-head, .page-head .page-head-content {
+    height: var(--page-head-height);
+    top: var(--page-head-height);
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar, .navbar-expand {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    height: var(--navbar-height);
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Center breadcrumb text vertically in the taller navbar */
+#navbar-breadcrumbs {
+    display: flex !important;
+    align-items: center !important;
+    margin-top: 0 !important;
+    height: 100%;
+}
+#navbar-breadcrumbs.sp-hide-breadcrumb {
+    display: none !important;
+}
+.navbar-brand img, .navbar .navbar-brand img {
+    height: 36px !important; width: auto !important; max-height: 36px !important;
+}
+
+/* ── Breadcrumb — show last node only ────────────────────── */
+#navbar-breadcrumbs > li { display: none; }
+#navbar-breadcrumbs > li:last-child { display: list-item; }
+#navbar-breadcrumbs > li:last-child > a::before { display: none; }
+
+#navbar-breadcrumbs a,
+#navbar-breadcrumbs li a,
+#navbar-breadcrumbs li.active a,
+#navbar-breadcrumbs li:last-child a,
+#navbar-breadcrumbs li span {
+    color: #ffffff !important;
+    text-decoration: none;
+    opacity: 1 !important;
+}
+
+/* Search */
+header.navbar .form-inline[role="search"],
+header.navbar .search-bar {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    max-width: 45vw;
+}
+header.navbar .search-bar .awesomplete { width: 100%; }
+header.navbar .search-bar input {
+    height: 36px !important;
+    width: 100% !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease;
+}
+header.navbar .search-bar input:focus { 
+    background-color: rgba(255, 255, 255, 0.12) !important; 
+    border-color: rgba(255, 255, 255, 0.2) !important; 
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
+}
+header.navbar .search-bar input::placeholder {
+    color: rgba(255,255,255,0.45) !important;
+}
+header.navbar .search-icon svg,
+header.navbar .search-icon use {
+    stroke: rgba(255,255,255,0.5) !important;
+    fill: none !important;
+}
+header ul#navbar-breadcrumbs { margin-top: -8px; }
+
+/* Nav links */
+.navbar .navbar-nav > li > a.nav-link,
+.navbar .navbar-nav > li > button.nav-link,
+.navbar .navbar-nav > li > a.nav-link span,
+.navbar .navbar-nav > li > button.nav-link span,
+.navbar .vertical-bar,
+.navbar .help-link > span,
+.navbar [data-label="Help"] { color: #ffffff !important; }
+
+/* Bell */
+span.notifications-seen use, symbol#icon-small-down { fill: #ffffff; }
+.navbar .notifications-icon svg.es-icon,
+.navbar .notifications-icon svg.icon-sm,
+.navbar .btn-reset.nav-link .es-icon use,
+.navbar span.notifications-seen svg use,
+.navbar .notifications-icon use { fill: #ffffff !important; stroke: #ffffff !important; }
+.navbar .navbar-nav > li > a svg.icon use,
+.navbar .navbar-nav > li > button svg.icon use,
+.navbar .navbar-nav > li > a svg.es-icon use,
+.navbar .navbar-nav > li > button svg.es-icon use { stroke: #ffffff !important; }
+
+/* ── Dropdowns ────────────────────────────────────────────── */
+.dropdown-menu .dropdown-item, .dropdown-menu a { color: #333333 !important; }
+.dropdown-menu .dropdown-item:hover {
+    background-color: rgba(37,99,235,0.08) !important;
+    color: #2563eb !important;
+}
+
+/* ── Inputs ───────────────────────────────────────────────── */
+input { border-radius: 4px !important; }
+.form-control {
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    background-color: #f2f2f2 !important;
+    border-radius: 4px !important;
+}
+.form-control:focus {
+    outline: 0;
+    border: 1px solid #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15) !important;
+    background: rgba(37,99,235,0.05) !important;
+}
+
+/* ── Form grid ────────────────────────────────────────────── */
+.form-grid { border-radius: 6px; border: 1px solid #bbbbbb; /* No overflow:hidden to allow Awesomplete dropdowns to render */ }
+.form-grid .grid-heading-row { background-color: #f4f4f4; border-top-left-radius: 5px; border-top-right-radius: 5px; }
+.grid-heading-row { border-bottom: 2px solid #2563eb; }
+.grid-row > .row .col { border-right: 1px solid #d1d8dd; }
+.form-grid .grid-row:hover { background: rgba(37,99,235,0.07); }
+
+/* ── Section headings ─────────────────────────────────────── */
+.head-title, .form-section .section-head,
+.form-dashboard-section .section-head,
+.comment-box .comment-input-header { color: #2563eb; }
+
+/* ── Form tabs ────────────────────────────────────────────── */
+.form-tabs .nav-link.active, .form-tabs-list .nav-link.active {
+    color: #2563eb !important; border-bottom: 2px solid #2563eb !important;
+}
+.form-tabs .nav-link:hover, .form-tabs-list .nav-link:hover {
+    color: #2563eb !important; border-bottom: 2px solid rgba(37,99,235,0.35) !important;
+}
+
+/* ── List view ────────────────────────────────────────────── */
+.list-subject a { text-decoration: none; transition: color 0.3s; }
+.list-subject a:hover { color: #049c0c; }
+.list-row-container { transition: transform 0.18s ease, background-color 0.18s ease; }
+.list-row-container:hover { transform: translateX(4px); background-color: rgba(37,99,235,0.04) !important; }
+
+/* ── DataTable ────────────────────────────────────────────── */
+.datatable .dt-header .dt-cell--header .dt-cell__content {
+    background-color: #f0f5ff; font-family: 'Lato', sans-serif; font-weight: 600;
+}
+
+/* ── Pills ────────────────────────────────────────────────── */
+.indicator-pill.blue, .indicator-pill-left.blue, .indicator-pill-right.blue {
+    background: rgba(37,99,235,0.12); color: #2563eb;
+}
+.indicator-pill.green, .indicator-pill-left.green, .indicator-pill-right.green {
+    background: rgba(4,156,12,0.12); color: #049c0c;
+}
+
+/* ── Logo swap on /apps ───────────────────────────────────── */
+div.app-logo img[src="/assets/erpnext/images/erpnext-logo-blue.png"] {
+    content: url('/assets/shopreme_theme/images/desk-logo-blue.png') !important;
+    object-fit: contain !important;
+}
+div.app-title { font-size: 0 !important; }
+div.app-title::after {
+    content: "desk" !important; font-size: 14px !important;
+    font-family: 'Lato', sans-serif !important; color: inherit !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   HIDE DEFAULT FRAPPE LEFT NAV
+   (.layout-side-section excluded — managed separately)
+════════════════════════════════════════════════════════════ */
+.desk-sidebar, .desk-sidebar-wrapper, .sidebar-toggle-btn,
+.navbar-home, .desk-sidebar-nav, .sidebar-item-container,
+.module-sidebar-nav, .standard-sidebar-item, .standard-sidebar-section {
+  display: none !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   LAYOUT — LTR (default)
+   Sidebar PUSHES content — body padding + navbar shift
+   both transition in sync with sidebar width.
+════════════════════════════════════════════════════════════ */
+body.sp-active {
+  padding-left: var(--sp-collapsed) !important;
+  padding-right: 0 !important;
+  transition: padding-left var(--sp-transition);
+}
+
+body.sp-active .navbar,
+body.sp-active header.navbar {
+  left: var(--sp-collapsed) !important;
+  right: 0 !important;
+  width: calc(100% - var(--sp-collapsed)) !important;
+  position: fixed !important;
+  top: 0 !important;
+  z-index: 1040 !important;
+  transition: left var(--sp-transition), width var(--sp-transition);
+}
+
+body.sp-active .page-container {
+  padding-top: 60px !important; /* already matches new navbar height */
+}
+
+/* Expanded — body and navbar both shift to full sidebar width */
+body.sp-active.sp-nav-expanded {
+  padding-left: var(--sp-width) !important;
+}
+
+body.sp-active.sp-nav-expanded .navbar,
+body.sp-active.sp-nav-expanded header.navbar {
+  left: var(--sp-width) !important;
+  width: calc(100% - var(--sp-width)) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   LAYOUT — RTL
+════════════════════════════════════════════════════════════ */
+body.sp-active.sp-rtl {
+  padding-left: 0 !important;
+  padding-right: var(--sp-collapsed) !important;
+}
+
+body.sp-active.sp-rtl .navbar,
+body.sp-active.sp-rtl header.navbar {
+  left: 0 !important;
+  right: var(--sp-collapsed) !important;
+  width: calc(100% - var(--sp-collapsed)) !important;
+}
+
+body.sp-active.sp-rtl.sp-nav-expanded {
+  padding-right: var(--sp-width) !important;
+  padding-left: 0 !important;
+}
+
+body.sp-active.sp-rtl.sp-nav-expanded .navbar,
+body.sp-active.sp-rtl.sp-nav-expanded header.navbar {
+  right: var(--sp-width) !important;
+  left: 0 !important;
+  width: calc(100% - var(--sp-width)) !important;
+}
+
+body.sp-active.sp-rtl #shopreme-sidebar {
+  left: auto !important;
+  right: 0 !important;
+  border-right: none;
+  border-left: 1px solid var(--sp-border);
+  box-shadow: none;
+}
+
+body.sp-active.sp-rtl #shopreme-sidebar.sp-expanded {
+  box-shadow: -4px 0 24px rgba(0,0,0,0.22);
+}
+
+/* RTL list hover direction */
+body.sp-rtl .list-row-container:hover {
+  transform: translateX(-4px) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   SIDEBAR SHELL
+════════════════════════════════════════════════════════════ */
+#shopreme-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sp-collapsed);
+  height: 100vh;
+  background: var(--sp-bg);
+  border-right: 1px solid var(--sp-border);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Lato', sans-serif;
+  box-shadow: none;
+  transition: width var(--sp-transition), box-shadow var(--sp-transition);
+}
+
+#shopreme-sidebar.sp-expanded {
+  width: var(--sp-width);
+  box-shadow: none;
+}
+
+.sp-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   LOGO BAR
+════════════════════════════════════════════════════════════ */
+.sp-logo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;          
+  height: 60px;
+  min-height: 60px;
+  border-bottom: 1px solid var(--sp-border);
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Add padding only when expanded */
+#shopreme-sidebar.sp-expanded .sp-logo-bar {
+  padding: 0 1rem;
+}
+
+.sp-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none !important;
+  overflow: hidden;
+  position: relative;
+  height: 35px;
+}
+
+/* Logo anchor */
+.sp-logo {
+  display: block;
+  position: relative;
+  flex: 1;
+  height: 40px;
+  text-decoration: none !important;
+}
+
+.sp-pin-btn {
+  background: transparent;
+  border: none;
+  color: var(--sp-muted);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transition: opacity var(--sp-transition), color 0.1s, transform var(--sp-transition);
+}
+
+#shopreme-sidebar.sp-expanded .sp-pin-btn {
+  opacity: 1;
+  width: 30px;
+}
+
+.sp-pin-btn:hover {
+  color: #fff;
+}
+
+body.sp-pinned .sp-pin-btn {
+  color: #fff;
+}
+body.sp-pinned .sp-pin-btn svg {
+  fill: currentColor;
+  transform: rotate(-45deg);
+}
+
+/* Both logos always in DOM — switch via opacity */
+.sp-logo-mini {
+  position: absolute;
+  top: 4px;
+  left: 11px; /* Center within the 54px collapsed box */
+  height: 32px;
+  width: auto;
+  opacity: 1;
+  transition: opacity var(--sp-transition);
+  filter: brightness(0) invert(1);
+}
+
+.sp-logo-full {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: 36px;
+  width: auto;
+  max-width: 180px; /* Restrict width softly to leave space for pin */
+  opacity: 0;
+  transition: opacity var(--sp-transition);
+}
+
+/* Expanded — show full, hide mini */
+#shopreme-sidebar.sp-expanded .sp-logo-mini {
+  opacity: 0;
+}
+
+#shopreme-sidebar.sp-expanded .sp-logo-full {
+  opacity: 1;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SCROLLABLE NAV
+════════════════════════════════════════════════════════════ */
+.sp-nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.75rem 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sp-border) transparent;
+}
+.sp-nav::-webkit-scrollbar { width: 3px; }
+.sp-nav::-webkit-scrollbar-thumb { background: var(--sp-border); border-radius: 4px; }
+
+
+/* ════════════════════════════════════════════════════════════
+   SECTION — parent item (icon + label)
+════════════════════════════════════════════════════════════ */
+.sp-section {
+  margin-bottom: 0.25rem;
+}
+
+/* Parent row — always visible, acts as the collapsed state item */
+.sp-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--sp-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  margin-bottom: 0.1rem;
+  transition: background 0.12s ease;
+}
+
+.sp-section-header:hover {
+  background: var(--sp-hover-bg);
+}
+
+.sp-section-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-section-icon svg {
+  width: 18px;
+  height: 18px;
+  color: rgba(255,255,255,0.75);
+  transition: color var(--sp-transition);
+}
+
+.sp-section-header:hover .sp-section-icon svg,
+#shopreme-sidebar.sp-expanded .sp-section-icon svg {
+  color: #ffffff;
+}
+
+/* Active section — icon brightens */
+.sp-section:has(.sp-link.active) .sp-section-icon svg {
+  color: #93c5fd; /* light blue accent */
+}
+
+.sp-section-text {
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--sp-transition);
+  overflow: hidden;
+}
+
+#shopreme-sidebar.sp-expanded .sp-section-text { opacity: 1; }
+
+/* Sub-items container — hidden when collapsed */
+.sp-section-links {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height var(--sp-transition);
+}
+
+#shopreme-sidebar.sp-expanded .sp-section.sp-section-open .sp-section-links {
+  /* Large enough for any section — adjust if you have more links */
+  max-height: 800px;
+}
+
+.sp-section-chevron {
+  margin-left: auto;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  color: var(--sp-muted);
+  transition: opacity var(--sp-transition);
+}
+
+#shopreme-sidebar.sp-expanded .sp-section-chevron {
+  opacity: 1;
+}
+
+.sp-section-chevron svg {
+  transition: transform 0.2s ease;
+}
+
+.sp-section.sp-section-open .sp-section-chevron svg {
+  transform: rotate(180deg);
+}
+
+/* Spacer between sections — only in expanded state */
+#shopreme-sidebar.sp-expanded .sp-section {
+  margin-bottom: 1.1rem;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   LINKS — sub-items (no icons)
+════════════════════════════════════════════════════════════ */
+.sp-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.28rem 0.5rem 0.28rem 1.85rem; /* indent under parent icon */
+  border-radius: 5px;
+  text-decoration: none !important;
+  color: var(--sp-text) !important;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  transition: background 0.12s ease, color 0.12s ease;
+  margin-bottom: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sp-link:hover  { background: var(--sp-hover-bg); color: #ffffff !important; text-decoration: none !important; }
+.sp-link.active { background: var(--sp-active-bg); color: var(--sp-active-text) !important; }
+.sp-link.active .sp-link-title { font-weight: 600; }
+
+.sp-link-title { font-weight: 500; flex-shrink: 0; white-space: nowrap; }
+.sp-link-sep   { color: var(--sp-muted); opacity: 0.7; font-weight: 300; flex-shrink: 0; user-select: none; }
+.sp-link-desc  { color: var(--sp-muted); font-size: 0.74rem; overflow: hidden; text-overflow: ellipsis; }
+
+/* RTL indent flip */
+body.sp-rtl .sp-link {
+  padding-left: 0.5rem;
+  padding-right: 1.85rem;
+}
+
+/* SubItems (like Tools/Threads under Settings) */
+.sp-link--sub {
+  padding-left: 2.5rem !important;
+}
+.sp-link--sub .sp-link-title::before {
+  content: "↳";
+  margin-right: 0.35rem;
+  color: var(--sp-muted);
+  opacity: 0.7;
+}
+
+body.sp-rtl .sp-link--sub {
+  padding-right: 2.5rem !important;
+  padding-left: 0.5rem !important;
+}
+body.sp-rtl .sp-link--sub .sp-link-title::before {
+  margin-right: 0;
+  margin-left: 0.35rem;
+  content: "↲"; /* RTL flipped arrow */
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   FOOTER — clickable user link
+════════════════════════════════════════════════════════════ */
+.sp-footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--sp-border);
+  min-height: 50px;
+  /* Keep footer above threads control */
+  position: relative;
+  z-index: 2;
+}
+
+.sp-footer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.65rem;
+  text-decoration: none !important;
+  color: var(--sp-muted) !important;
+  transition: color var(--sp-transition);
+  overflow: hidden;
+  white-space: nowrap;
+  min-height: 50px;
+}
+
+.sp-footer-link:hover { color: #ffffff !important; }
+
+.sp-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: rgba(37,99,235,0.45);
+  color: #ffffff;
+  font-weight: 700; font-size: 0.72rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.sp-footer-name {
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity var(--sp-transition);
+}
+
+#shopreme-sidebar.sp-expanded .sp-footer-name { opacity: 1; }
+
+
+/* ════════════════════════════════════════════════════════════
+   CONTEXTUAL FORM SIDEBAR (right side)
+   Visible by default. Hidden via JS when nav expands.
+   Uses opacity+visibility so it never bleeds under nav sidebar.
+════════════════════════════════════════════════════════════ */
+.layout-side-section {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--sp-transition), visibility var(--sp-transition);
+}
+
+/* Hide empty layout column on Workspace pages (where desk-sidebar is rendered but hidden) */
+.layout-side-section:has(.desk-sidebar),
+.layout-side-section:has(.workspace-sidebar),
+.workspace-page .layout-side-section,
+div[data-page-route^="Workspaces"] .layout-side-section,
+div[data-page-route^="workspace"] .layout-side-section {
+  display: none !important;
+}
+
+.layout-side-section.sp-ctx-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* RTL: contextual sidebar on left side */
+body.sp-rtl .layout-side-section {
+  order: -1;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE HAMBURGER
+════════════════════════════════════════════════════════════ */
+#sp-hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0 0.75rem;
+  height: var(--navbar-height);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1060;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE OVERLAY
+════════════════════════════════════════════════════════════ */
+#sp-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1049;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sp-transition);
+}
+#sp-overlay.sp-overlay-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE CONTEXTUAL TAB
+════════════════════════════════════════════════════════════ */
+#sp-ctx-tab {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 0;
+  background: var(--sp-bg);
+  border: 1px solid var(--sp-border);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  color: #ffffff;
+  padding: 0.6rem 0.5rem;
+  cursor: pointer;
+  z-index: 1030;
+}
+
+body.sp-rtl #sp-ctx-tab {
+  right: auto;
+  left: 0;
+  border-right: 1px solid var(--sp-border);
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE — Tablet & Mobile (≤ 991px)
+════════════════════════════════════════════════════════════ */
+@media (max-width: 991px) {
+
+  #sp-hamburger { display: flex; }
+
+  body.sp-active {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body.sp-active .navbar,
+  body.sp-active header.navbar {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Sidebar fully hidden off-screen */
+  #shopreme-sidebar {
+    width: var(--sp-width) !important;
+    transform: translateX(-100%);
+    box-shadow: none;
+    transition: transform var(--sp-transition), box-shadow var(--sp-transition);
+  }
+
+  body.sp-rtl #shopreme-sidebar {
+    transform: translateX(100%);
+    left: auto !important;
+    right: 0 !important;
+  }
+
+  /* Slide in on open */
+  #shopreme-sidebar.sp-mobile-open {
+    transform: translateX(0) !important;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+  }
+
+  /* All text visible on mobile (sidebar is full width) */
+  #shopreme-sidebar.sp-mobile-open .sp-logo-full  { opacity: 1 !important; width: 160px !important; min-width: 160px !important; }
+  #shopreme-sidebar.sp-mobile-open .sp-logo-mini  { opacity: 0 !important; width: 0 !important; min-width: 0 !important; }
+  .sp-section-text,
+  .sp-footer-name,
+  .sp-section-chevron { opacity: 1 !important; }
+  #shopreme-sidebar.sp-mobile-open .sp-section.sp-section-open .sp-section-links { max-height: 800px !important; }
+  .sp-section { margin-bottom: 0.5rem !important; }
+
+  /* Contextual sidebar below content, hidden by default */
+  .layout-side-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-left: none !important;
+    border-top: 1px solid var(--border-color) !important;
+    padding-top: 1rem !important;
+    display: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .layout-side-section.sp-ctx-mobile-open {
+    display: block !important;
+  }
+
+  /* Never hide contextual sidebar via nav expand on mobile */
+  .layout-side-section.sp-ctx-hidden {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    display: none !important;
+  }
+
+  body.sp-has-ctx #sp-ctx-tab { display: flex; }
+}
+
+@media (max-width: 576px) {
+  #shopreme-sidebar { width: 85vw !important; }
+}

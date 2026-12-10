@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include shopreme_theme *.css
+recursive-include shopreme_theme *.csv
+recursive-include shopreme_theme *.html
+recursive-include shopreme_theme *.ico
+recursive-include shopreme_theme *.js
+recursive-include shopreme_theme *.json
+recursive-include shopreme_theme *.md
+recursive-include shopreme_theme *.png
+recursive-include shopreme_theme *.py
+recursive-include shopreme_theme *.svg
+recursive-include shopreme_theme *.txt
+recursive-exclude shopreme_theme *.pyc

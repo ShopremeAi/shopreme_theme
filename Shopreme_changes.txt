@@ -1,0 +1,12 @@
+Theme app with new Css, Login Css, and images
+
+Desk:
+
+Website Settings --> App Name "Shopreme"
+
+App Logo "Shopreme"
+
+
+Website Settings --> Navbar --> Splash image "rsz_1logo_-_green_on_transparent.png"
+
+Website Settings --> Navbar --> Favicon "Logo - White on Transparent - Icon.png"
